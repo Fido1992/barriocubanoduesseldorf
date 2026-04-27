@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Figuras · Salsa Cubana</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C0392B;
+    --red-dark: #922B21;
+    --red-light: #FADBD8;
+    --cream: #FDF6EC;
+    --dark: #1C1C1E;
+    --mid: #4A4A4A;
+    --muted: #9E9E9E;
+    --border: #E8E0D5;
+    --white: #FFFFFF;
+    --level-0: #37474F;
+    --level-1: #1565C0;
+    --level-2: #0277BD;
+    --level-3: #C62828;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  header {
+    background: var(--dark);
+    padding: 56px 32px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 18px,
+      rgba(192,57,43,0.06) 18px,
+      rgba(192,57,43,0.06) 19px
+    );
+  }
+
+  .header-inner { position: relative; z-index: 1; }
+
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 14px;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 6vw, 56px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  header h1 em {
+    font-style: italic;
+    color: #F5A58E;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+  }
+
+  /* STATS BAR */
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    background: var(--red-dark);
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+  }
+
+  .stat {
+    padding: 14px 28px;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.15);
+    flex: 1;
+    max-width: 160px;
+  }
+
+  .stat:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 3px;
+  }
+
+  /* MAIN */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* LEVEL SECTION */
+  .level {
+    margin-bottom: 48px;
+  }
+
+  .level-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .level-badge {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white);
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .level-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--dark);
+  }
+
+  .level-count {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* FIGURE LIST */
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 10px;
+  }
+
+  .figure-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: box-shadow 0.15s, border-color 0.15s;
+  }
+
+  .figure-card:hover {
+    border-color: #C9B99A;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+
+  .figure-name {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--dark);
+    line-height: 1.4;
+    flex: 1;
+  }
+
+  /* INSTAGRAM LINK */
+  .ig-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--red);
+    text-decoration: none;
+    padding: 5px 10px;
+    border: 1px solid var(--red-light);
+    border-radius: 20px;
+    background: var(--red-light);
+    white-space: nowrap;
+    transition: background 0.15s, border-color 0.15s;
+    flex-shrink: 0;
+  }
+
+  .ig-link:hover {
+    background: #F1948A;
+    border-color: #E74C3C;
+    color: var(--white);
+  }
+
+  .ig-link svg {
+    width: 12px;
+    height: 12px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  .no-video {
+    font-size: 11px;
+    color: var(--muted);
+    font-style: italic;
+    flex-shrink: 0;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  footer a {
+    color: var(--red);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  @media (max-width: 480px) {
+    .figures { grid-template-columns: 1fr; }
+    .stat { padding: 12px 12px; max-width: none; }
+    .stat-num { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <p class="eyebrow">Rueda de Casino · Repertorio</p>
+    <h1>Figuras de<br><em>Salsa Cubana</em></h1>
+    <p class="subtitle">Figuras enseñadas en curso · con videos de referencia</p>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">50</div>
+    <div class="stat-label">Total</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">7</div>
+    <div class="stat-label">Fundamentales</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">14</div>
+    <div class="stat-label">Básicas</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">13</div>
+    <div class="stat-label">Mittelstuffe</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">25</div> <!-- corregido: Enchunfla con Reparto hace 25 -->
+    <div class="stat-label">Avanzadas</div>
+  </div>
+</div>
+
+<main>
+
+  <!-- ── FUNDAMENTALES ── -->
+  <section class="level">
+    <div class="level-header">
+      <span class="level-badge" style="background: var(--level-0);">Fundamentales</span>
+      <span class="level-title">Base del baile</span>
+      <span class="level-count">7 figuras</span>
+    </div>
+    <div class="figures" id="fundamentales"></div>
+  </section>
+
+  <!-- ── BÁSICAS ── -->
+  <section class="level">
+    <div class="level-header">
+      <span class="level-badge" style="background: var(--level-1);">Básicas</span>
+      <span class="level-title">Figuras básicas</span>
+      <span class="level-count">14 figuras</span>
+    </div>
+    <div class="figures" id="basicas"></div>
+  </section>
+
+  <!-- ── MITTELSTUFFE ── -->
+  <section class="level">
+    <div class="level-header">
+      <span class="level-badge" style="background: var(--level-2);">Mittelstuffe</span>
+      <span class="level-title">Nivel intermedio</span>
+      <span class="level-count">13 figuras</span>
+    </div>
+    <div class="figures" id="mittel"></div>
+  </section>
+
+  <!-- ── AVANZADAS ── -->
+  <section class="level">
+    <div class="level-header">
+      <span class="level-badge" style="background: var(--level-3);">Avanzadas</span>
+      <span class="level-title">Nivel avanzado</span>
+      <span class="level-count">16 figuras</span>
+    </div>
+    <div class="figures" id="avanzadas"></div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Actualizado por el instructor · <a href="https://www.instagram.com/" target="_blank">Instagram</a></p>
+</footer>
+
+<script>
+const IG_ICON = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>`;
+
+const data = {
+  fundamentales: [
+    { name: "Tiempo España / Arriba / Abajo", url: "" },
+    { name: "Tarros", url: "" },
+    { name: "Dile que no", url: "" },
+    { name: "Guapea", url: "" },
+    { name: "Dame", url: "" },
+    { name: "Enchunfla", url: "" },
+  ],
+  basicas: [
+    { name: "Al medio", url: "" },
+    { name: "Fly / Pisa / Bulla", url: "" },
+    { name: "La Prima / con hermana / Familia", url: "" },
+    { name: "Enchufla doble", url: "https://www.instagram.com/reel/DXHOvWHiG1l/?igsh=MXZ6bHdscW9sY3Bo" },
+    { name: "Enchufla con despelote", url: "https://www.instagram.com/reel/DP_ZW6-CEhk/?igsh=ZnhiZ3Zxb3V6enZu" },
+    { name: "Enchufla en cámara lenta", url: "" },
+    { name: "Enchufla con mambo", url: "" },
+    { name: "Enchufla con rumba", url: "" },
+    { name: "Echeverría", url: "" },
+    { name: "Directo", url: "" },
+    { name: "Kentucky", url: "https://www.instagram.com/reel/DW1Dk1eR6xU/?igsh=NWlmOXdkbjd5MGIy" },
+    { name: "Dame con las manos", url: "" },
+    { name: "Sombrero", url: "" },
+    { name: "Setenta", url: "https://www.instagram.com/reel/DX6kXYHxHtp/?igsh=dTQxODF1bmZudDQw" },
+  ],
+  mittel: [
+    { name: "Cubanita", url: "" },
+    { name: "Coca-Cola", url: "" },
+    { name: "Vacílala", url: "" },
+    { name: "Hombre al centro / Flor", url: "https://www.instagram.com/reel/DXy1-LjRPiI/?igsh=MTJxbHo4MmcyZzhoYw==" },
+    { name: "Cubanito", url: "" },
+    { name: "Enchunfla complicado", url: "" },
+    { name: "Americano", url: "" },
+    { name: "Americana", url: "" },
+    { name: "Adentro y afuera", url: "" },
+    { name: "Exhibela / Exhibe a la Vecina", url: "" },
+    { name: "Setenta con mambo", url: "" },
+    { name: "Camina la rueda / Ni pa' ti ni pa' mí", url: "" },
+    { name: "Páseala por detrás", url: "" },
+  ],
+  avanzadas: [
+    { name: "Tumba a la francesa", url: "" },
+    { name: "Siéntate", url: "" },
+    { name: "Siéntala", url: "" },
+    { name: "73", url: "" },
+    { name: "Babosa", url: "" },
+    { name: "Juana la cubana", url: "https://www.instagram.com/reel/DXbq7-BxkW9/?igsh=d2JjdXgzajJ2ejF6" },
+    { name: "Patín / Patineta", url: "https://www.instagram.com/reel/DVtq_N6DYSX/?igsh=MTU3dzRxM3QydnJjcA==" },
+    { name: "Patín con Bamboleo", url: "" },
+    { name: "Sombrero por debajo", url: "https://www.instagram.com/reel/DXoi4F2RHK6/?igsh=MXcxZmxld2lkbzNmMQ==" },
+    { name: "Saloneo", url: "" },
+    { name: "Paseo", url: "" },
+    { name: "Reina", url: "" },
+    { name: "Bayamo", url: "" },
+    { name: "Puente", url: "" },
+    { name: "Vacílala con Columbia", url: "" },
+    { name: "La flor con paseo", url: "" },
+    { name: "Cadena", url: "" },
+    { name: "Chocolate", url: "" },
+    { name: "Vacílense los dos", url: "" },
+    { name: "Patineta complicada", url: "" },
+    { name: "Setenta complicado", url: "" },
+    { name: "Setenta con vacila", url: "" },
+    { name: "Prima complicada", url: "" },
+    { name: "Mambo con pollito", url: "" },
+    { name: "Enchunfla con Reparto", url: "" },
+  ],
+};
+
+function renderFigures(containerId, figures) {
+  const container = document.getElementById(containerId);
+  figures.forEach(fig => {
+    const card = document.createElement('div');
+    card.className = 'figure-card';
+
+    const name = document.createElement('span');
+    name.className = 'figure-name';
+    name.textContent = fig.name;
+    card.appendChild(name);
+
+    if (fig.url) {
+      const link = document.createElement('a');
+      link.className = 'ig-link';
+      link.href = fig.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.innerHTML = IG_ICON + ' Ver video';
+      card.appendChild(link);
+    } else {
+      const ph = document.createElement('span');
+      ph.className = 'no-video';
+      ph.textContent = 'próximamente';
+      card.appendChild(ph);
+    }
+
+    container.appendChild(card);
+  });
+}
+
+renderFigures('fundamentales', data.fundamentales);
+renderFigures('basicas', data.basicas);
+renderFigures('mittel', data.mittel);
+renderFigures('avanzadas', data.avanzadas);
+</script>
+</body>
+</html>
